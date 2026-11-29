@@ -353,7 +353,9 @@ export function HostGuests({
                       <p className="font-display text-2xl leading-tight wrap-break-word">{h.household_name}</p>
                       <p className="text-muted-foreground">
                         {h.contact_name}
-                        {status !== "declined" ? ` · ${h.adults} adults, ${h.children} children` : ""}
+                        {status !== "declined"
+                          ? ` · ${h.adults} ${h.adults === 1 ? "adult" : "adults"}, ${h.children} ${h.children === 1 ? "child" : "children"}`
+                          : ""}
                       </p>
                       {h.email ? <p className="mt-1 break-all">{h.email}</p> : null}
                       {h.private_note ? <p className="mt-1 italic">Note: {h.private_note}</p> : null}

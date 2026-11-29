@@ -28,3 +28,15 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Guests never query the database from the browser: every guest read/write goes through `src/lib/guest.functions.ts`, which checks the signed `krauss_guest` session cookie (invitation hash + household id + edit-token hash) in `guest.server.ts` and then uses the admin client. Why: tables have host-only RLS, so private notes, emails and tokens cannot leak.
+- Guest DTOs (`src/lib/guest-types.ts`) carry household display names only; never add contact details, private notes, ids of other households or token hashes to them. Why: other guests receive these payloads.
+- Invitation codes and edit tokens are stored only as SHA-256 hashes; a session is valid only while its hashes match the active event/household row. Why: changing the code or rotating/revoking a link signs old sessions out.
+- Dessert saves go through the `save_dish` database function (advisory lock on event + normalized name). Why: two simultaneous claims must not both succeed unwarned. Name normalization lives in `src/lib/dish-match.ts` and is shared by browser and server.
+- Every RSVP, dish, song request and winner row has an `event_id`; guests always see the single `is_active` event. Why: years are reused without losing earlier records.
+- Host pages live under `src/routes/_authenticated/`; hosts read/write tables directly with the browser client under host-only RLS (`has_role(uid, 'host')`), and privileged host actions in `src/lib/host.functions.ts` re-check the role. Host access is granted by adding an email to `host_emails`.
+- Host-uploaded images go to the private `event-media` bucket through `uploadEventMedia` and are shown via signed URLs; the bundled logo/trophy assets are the fallback.
+- Single dark theme: all colours are tokens in `src/styles.css`; ivory "paper" panels use `text-paper-foreground`, never gold for small text.
+- The site must stay `noindex` (root meta + `public/robots.txt`).
