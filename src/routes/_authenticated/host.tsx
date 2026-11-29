@@ -38,9 +38,9 @@ export const Route = createFileRoute("/_authenticated/host")({
   },
   head: () => ({
     meta: [
-      { title: "Host area | Christmas At The Krauss’s" },
+      { title: "Host area | Christmas At The Krausses’" },
       { name: "description", content: "Manage RSVPs, food, songs and event details." },
-      { property: "og:title", content: "Host area | Christmas At The Krauss’s" },
+      { property: "og:title", content: "Host area | Christmas At The Krausses’" },
       { property: "og:description", content: "Manage RSVPs, food, songs and event details." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

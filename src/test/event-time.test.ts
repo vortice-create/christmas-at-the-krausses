@@ -29,7 +29,7 @@ describe("Christmas countdown", () => {
 });
 
 describe("calendar actions", () => {
-  const details = { ...event, title: "Christmas At The Krauss’s", address: null, description: null, uid: "x" };
+  const details = { ...event, title: "Christmas At The Krausses’", address: null, description: null, uid: "x" };
 
   it("are unavailable until an arrival time is saved", () => {
     expect(buildIcs(details)).toBeNull();

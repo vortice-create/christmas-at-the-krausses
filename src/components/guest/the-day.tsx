@@ -35,7 +35,7 @@ export function TheDay({ event }: { event: PublicEvent }) {
     timezone: event.timezone,
     arrivalTime: event.arrivalTime,
     endTime: event.endTime,
-    title: "Christmas At The Krauss’s",
+    title: "Christmas At The Krausses’",
     address: event.address,
     description: event.parkingNotes ? `Parking: ${event.parkingNotes}` : null,
     uid: `christmas-${event.year}-${event.id}@krauss`,
@@ -48,7 +48,7 @@ export function TheDay({ event }: { event: PublicEvent }) {
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `christmas-at-the-krausss-${event.year}.ics`;
+    link.download = `christmas-at-the-krausses-${event.year}.ics`;
     link.click();
     URL.revokeObjectURL(url);
   }

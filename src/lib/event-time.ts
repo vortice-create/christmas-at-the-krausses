@@ -125,7 +125,7 @@ export function buildIcs(event: CalendarDetails, now: Date = new Date()): string
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Christmas At The Krauss's//EN",
+    "PRODID:-//Christmas At The Krausses’//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

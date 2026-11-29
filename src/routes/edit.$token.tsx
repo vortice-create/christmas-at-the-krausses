@@ -10,8 +10,12 @@ import { GUEST_STATE_KEY } from "@/lib/guest-query";
 export const Route = createFileRoute("/edit/$token")({
   head: () => ({
     meta: [
-      { title: "Edit your RSVP | Christmas At The Krauss’s" },
+      { title: "Edit your RSVP | Christmas At The Krausses’" },
       { name: "description", content: "Open your household’s private RSVP." },
+      { property: "og:title", content: "Edit your RSVP | Christmas At The Krausses’" },
+      { property: "og:description", content: "Open your household’s private RSVP." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "referrer", content: "no-referrer" },
     ],

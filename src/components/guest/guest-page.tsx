@@ -56,7 +56,7 @@ export function GuestPage({
 
       <main>
         <section className="bg-linear-to-b from-logo-bg from-70% to-background px-5 pb-14 pt-6 text-center sm:pb-20 sm:pt-10">
-          <h1 className="sr-only">Christmas At The Krauss’s</h1>
+          <h1 className="sr-only">Christmas At The Krausses’</h1>
           <img
             src={event.logoUrl ?? logoAsset.url}
             alt="Christmas at the Krausses’ ornament logo"

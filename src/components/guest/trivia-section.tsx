@@ -39,7 +39,7 @@ export function TriviaSection({
         <div className="text-center md:text-left">
           <p className="eyebrow text-gold">New this Christmas</p>
           <h2 className="mt-3 font-display text-4xl font-medium leading-tight text-balance sm:text-5xl">
-            Christmas At The Krauss’s Trivia Contest
+            Christmas At The Krausses’ Trivia Contest
           </h2>
           <p className="mt-4 font-display text-2xl italic">
             Brush up. Bragging rights are on the line.

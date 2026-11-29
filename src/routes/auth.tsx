@@ -9,9 +9,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Host sign-in | Christmas At The Krauss’s" },
+      { title: "Host sign-in | Christmas At The Krausses’" },
       { name: "description", content: "Sign in to manage the Christmas gathering." },
-      { property: "og:title", content: "Host sign-in | Christmas At The Krauss’s" },
+      { property: "og:title", content: "Host sign-in | Christmas At The Krausses’" },
       { property: "og:description", content: "Sign in to manage the Christmas gathering." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -79,7 +79,7 @@ function AuthPage() {
   return (
     <main className="relative z-10 flex min-h-dvh items-center justify-center px-5 py-10">
       <div className="w-full max-w-md rounded-md border bg-card p-6 shadow-xl sm:p-8">
-        <p className="eyebrow text-gold">Christmas At The Krauss’s</p>
+        <p className="eyebrow text-gold">Christmas At The Krausses’</p>
         <h1 className="mt-2 font-display text-4xl">{title}</h1>
         {mode === "signup" ? (
           <p className="mt-2 text-sm text-muted-foreground">

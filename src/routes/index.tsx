@@ -25,9 +25,9 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(guestStateQuery),
   head: () => ({
     meta: [
-      { title: "Christmas At The Krauss’s" },
+      { title: "Christmas At The Krausses’" },
       { name: "description", content: "A private invitation to our family Christmas Day gathering." },
-      { property: "og:title", content: "Christmas At The Krauss’s" },
+      { property: "og:title", content: "Christmas At The Krausses’" },
       { property: "og:description", content: "A private invitation to our family Christmas Day gathering." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

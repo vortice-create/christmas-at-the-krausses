@@ -83,11 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Christmas At The Krauss’s" },
+      { title: "Christmas At The Krausses’" },
       { name: "description", content: "A private invitation to our family Christmas Day gathering." },
       // Invitation-only family event: keep it out of search results.
       { name: "robots", content: "noindex, nofollow, noarchive" },
-      { property: "og:title", content: "Christmas At The Krauss’s" },
+      { property: "og:title", content: "Christmas At The Krausses’" },
       { property: "og:description", content: "A private invitation to our family Christmas Day gathering." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -59,7 +59,7 @@ export function Gate({
 
   return (
     <main className="relative z-10 flex min-h-dvh flex-col items-center justify-center bg-logo-bg px-5 py-10">
-      <h1 className="sr-only">Christmas At The Krauss’s</h1>
+      <h1 className="sr-only">Christmas At The Krausses’</h1>
       <img
         src={logoUrl ?? logoAsset.url}
         alt="Christmas at the Krausses’ ornament logo"
