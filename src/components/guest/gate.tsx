@@ -62,9 +62,9 @@ export function Gate({
       <h1 className="sr-only">Christmas At The Krauss’s</h1>
       <img
         src={logoUrl ?? logoAsset.url}
-        alt="Christmas at the Krauss’s ornament logo"
-        width={1000}
-        height={1000}
+        alt="Christmas at the Krausses’ ornament logo"
+        width={1254}
+        height={1254}
         fetchPriority="high"
         className="logo-blend h-auto w-[min(72vw,20rem)]"
       />

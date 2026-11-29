@@ -98,7 +98,7 @@
   --paper-foreground: oklch(0.208 0.029 159.3);
   --paper-muted: oklch(0.4 0.03 158);
   --forest-glow: oklch(0.351 0.044 158); /* #264232, behind the trophy */
-  --logo-bg: oklch(0.185 0.031 160.5); /* background colour of the supplied logo */
+  --logo-bg: oklch(0.184 0.036 154.8); /* background colour of the supplied logo */
 
   --background: oklch(0.208 0.029 159.3); /* #0B1C13 */
   --foreground: oklch(0.989 0.006 84.6);
@@ -183,7 +183,7 @@
 /* The supplied logo sits on its own dark green; fade its outer edge into the page. */
 @utility logo-blend {
   /* Circle just outside the ornament's hanger loop; the square corners fade away. */
-  mask-image: radial-gradient(circle closest-side, black 91%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, black 93%, transparent 100%);
 }
 
 @utility font-display {

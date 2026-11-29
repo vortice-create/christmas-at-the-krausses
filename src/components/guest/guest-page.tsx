@@ -59,9 +59,9 @@ export function GuestPage({
           <h1 className="sr-only">Christmas At The Krauss’s</h1>
           <img
             src={event.logoUrl ?? logoAsset.url}
-            alt="Christmas at the Krauss’s ornament logo"
-            width={1000}
-            height={1000}
+            alt="Christmas at the Krausses’ ornament logo"
+            width={1254}
+            height={1254}
             fetchPriority="high"
             className="logo-blend mx-auto h-auto w-[min(70vw,17rem)] sm:w-96 lg:w-[28rem]"
           />
