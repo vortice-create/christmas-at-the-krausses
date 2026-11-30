@@ -175,7 +175,7 @@ function HostTabs({ event, events, tab }: { event: EventRow; events: EventRow[];
   const data = useQuery(hostEventDataQuery(event.id));
 
   if (tab === "details") return <HostSettings event={event} />;
-  if (tab === "access") return <HostAccess event={event} />;
+  if (tab === "access") return <HostAccess />;
   if (tab === "years") {
     return (
       <HostYears

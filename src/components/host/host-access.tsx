@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { EventRow } from "@/lib/host-data";
-import { setActiveEvent, setInviteCode, startNextYear } from "@/lib/host.functions";
+import { setActiveEvent, startNextYear } from "@/lib/host.functions";
 
 function CopyField({ label, value }: { label: string; value: string }) {
   return (
@@ -38,83 +38,16 @@ function CopyField({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function HostAccess({ event }: { event: EventRow }) {
-  const queryClient = useQueryClient();
-  const setCode = useServerFn(setInviteCode);
-  const [code, setCodeValue] = useState("");
-  const [saved, setSaved] = useState<string>();
-  const [error, setError] = useState<string>();
-  const origin = window.location.origin;
-
-  const mutation = useMutation({
-    mutationFn: () => setCode({ data: { eventId: event.id, code } }),
-    onSuccess: async () => {
-      setSaved(code.trim());
-      setCodeValue("");
-      await queryClient.invalidateQueries({ queryKey: ["host", "events"] });
-      toast.success("Invitation code updated.");
-    },
-    onError: () => setError("Could not save the code. Please try again."),
-  });
-
+export function HostAccess() {
   return (
-    <div className="grid gap-8">
-      <section className="grid gap-4">
-        <h2 className="font-display text-3xl">Invitation link</h2>
-        <p className="text-sm text-muted-foreground">
-          Guests open this address and enter the invitation code.{" "}
-          {event.invite_code_hash ? "A code is currently set." : "No code is set, so nobody can get in yet."}
-        </p>
-        <CopyField label="Site address" value={origin} />
-        {saved ? (
-          <div className="grid gap-4 rounded-md border border-gold bg-wine p-4">
-            <p className="text-sm">
-              New code saved: <strong>{saved}</strong>. For safety the code is stored scrambled, so copy
-              it or the one-tap link now. You can always set a new one.
-            </p>
-            <CopyField label="One-tap invitation link (code included)" value={`${origin}/?code=${encodeURIComponent(saved)}`} />
-          </div>
-        ) : null}
-      </section>
-
-      <form
-        className="grid gap-4"
-        onSubmit={(e: FormEvent) => {
-          e.preventDefault();
-          setError(undefined);
-          if (code.trim().length < 6) {
-            setError("Use at least 6 characters.");
-            return;
-          }
-          mutation.mutate();
-        }}
-      >
-        <h2 className="font-display text-3xl">Set a new invitation code</h2>
-        <p className="text-sm text-muted-foreground">
-          Changing the code signs every guest out until they enter the new one. Their RSVPs and dishes
-          stay saved.
-        </p>
-        <div>
-          <Label htmlFor="new-code">New code</Label>
-          <Input
-            id="new-code"
-            className="mt-2 sm:max-w-sm"
-            value={code}
-            onChange={(e) => setCodeValue(e.target.value)}
-            autoComplete="off"
-            aria-describedby={error ? "new-code-error" : undefined}
-          />
-          {error ? (
-            <p id="new-code-error" role="alert" className="mt-1.5 text-sm font-medium">
-              {error}
-            </p>
-          ) : null}
-        </div>
-        <Button type="submit" className="sm:w-fit" disabled={mutation.isPending}>
-          {mutation.isPending ? "Saving…" : "Save new code"}
-        </Button>
-      </form>
-    </div>
+    <section className="grid gap-4">
+      <h2 className="font-display text-3xl">Invitation link</h2>
+      <p className="text-sm text-muted-foreground">
+        Send this link to your guests. It opens the invitation directly, with no code to enter, so
+        anyone who has the link can see the invitation and RSVP.
+      </p>
+      <CopyField label="Invitation link" value={window.location.origin} />
+    </section>
   );
 }
 
@@ -199,8 +132,8 @@ export function HostYears({
       >
         <h2 className="font-display text-3xl">Start a new year</h2>
         <p className="text-sm text-muted-foreground">
-          Copies the settings from Christmas {viewing.year} (times, address, messages, trivia details,
-          invitation code and images) into a new year with an empty guest list. Nothing from earlier
+          Copies the settings from Christmas {viewing.year} (times, address, messages, trivia details
+          and images) into a new year with an empty guest list. Nothing from earlier
           years is changed.
         </p>
         <div>

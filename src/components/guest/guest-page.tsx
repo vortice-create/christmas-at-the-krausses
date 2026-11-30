@@ -13,14 +13,12 @@ import { RsvpSection } from "./rsvp-section";
 import { TheDay } from "./the-day";
 import { TriviaSection } from "./trivia-section";
 
-type Unlocked = Extract<GuestState, { unlocked: true }>;
-
 export function GuestPage({
   state,
   foodFilter,
   onFoodFilterChange,
 }: {
-  state: Unlocked;
+  state: GuestState;
   foodFilter: FoodFilter;
   onFoodFilterChange: (filter: FoodFilter) => void;
 }) {

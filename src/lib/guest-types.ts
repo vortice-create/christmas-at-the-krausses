@@ -62,16 +62,13 @@ export interface ChampionDTO {
   photoUrl: string | null;
 }
 
-export type GuestState =
-  | { unlocked: false; logoUrl: string | null }
-  | {
-      unlocked: true;
-      event: PublicEvent;
-      household: OwnHousehold | null;
-      dishes: DishDTO[];
-      songs: SongDTO[];
-      champions: ChampionDTO[];
-    };
+export interface GuestState {
+  event: PublicEvent;
+  household: OwnHousehold | null;
+  dishes: DishDTO[];
+  songs: SongDTO[];
+  champions: ChampionDTO[];
+}
 
 export type SaveRsvpResult =
   | { status: "saved"; created: boolean; editToken: string | null }

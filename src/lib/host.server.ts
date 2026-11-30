@@ -3,20 +3,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
 
-import { hashEditToken, hashInviteCode, newEditToken, signedMediaUrl } from "./guest.server";
+import { hashEditToken, newEditToken, signedMediaUrl } from "./guest.server";
 
 export async function assertHost(client: SupabaseClient<Database>, userId: string): Promise<void> {
   const { data, error } = await client.rpc("has_role", { _user_id: userId, _role: "host" });
   if (error || data !== true) throw new Error("Forbidden: host access required");
-}
-
-export async function setInviteCode(eventId: string, code: string): Promise<{ ok: true }> {
-  const { error } = await supabaseAdmin
-    .from("events")
-    .update({ invite_code_hash: await hashInviteCode(code) })
-    .eq("id", eventId);
-  if (error) throw new Error("Could not save the invitation code");
-  return { ok: true };
 }
 
 export async function createEditLinkFor(householdId: string): Promise<{ token: string }> {

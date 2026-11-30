@@ -8,10 +8,6 @@ export const getGuestState = createServerFn({ method: "GET" }).handler(async () 
   guest.loadGuestState(),
 );
 
-export const enterInviteCode = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ code: z.string().trim().min(1).max(100) }).parse(d))
-  .handler(async ({ data }) => guest.enterInviteCode(data.code));
-
 export const claimEditLink = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ token: z.string().min(20).max(200) }).parse(d))
   .handler(async ({ data }) => guest.claimEditLink(data.token));

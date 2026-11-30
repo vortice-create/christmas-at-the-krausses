@@ -1,5 +1,6 @@
 // Server-only guest logic. Guests have no database access of their own: every read and write
-// here first checks the signed session cookie (invitation + household edit session).
+// here goes through the server. The invitation itself is open to anyone with the link; the signed
+// session cookie only says which household (if any) this browser may edit.
 import { useSession } from "@tanstack/react-start/server";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
@@ -24,7 +25,6 @@ type EventRow = Tables<"events">;
 type HouseholdRow = Tables<"households">;
 
 interface GuestSession {
-  inviteHash?: string;
   householdId?: string;
   tokenHash?: string;
 }
@@ -46,10 +46,6 @@ function sessionConfig() {
 export async function sha256Hex(value: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-export function hashInviteCode(code: string): Promise<string> {
-  return sha256Hex(`krauss-invite:${code.trim().toLowerCase().replace(/\s+/g, "")}`);
 }
 
 export function hashEditToken(token: string): Promise<string> {
@@ -83,16 +79,14 @@ async function getActiveEvent(): Promise<EventRow> {
 interface GuestContext {
   session: Awaited<ReturnType<typeof useSession<GuestSession>>>;
   event: EventRow;
-  invited: boolean;
   household: HouseholdRow | null;
 }
 
 async function resolveGuest(): Promise<GuestContext> {
   const session = await useSession<GuestSession>(sessionConfig());
   const event = await getActiveEvent();
-  const invited = !!event.invite_code_hash && session.data.inviteHash === event.invite_code_hash;
   let household: HouseholdRow | null = null;
-  if (invited && session.data.householdId && session.data.tokenHash) {
+  if (session.data.householdId && session.data.tokenHash) {
     const { data } = await supabaseAdmin
       .from("households")
       .select("*")
@@ -107,17 +101,11 @@ async function resolveGuest(): Promise<GuestContext> {
       household = data;
     }
   }
-  return { session, event, invited, household };
-}
-
-async function requireInvited(): Promise<GuestContext> {
-  const ctx = await resolveGuest();
-  if (!ctx.invited) throw new Error("Invitation required");
-  return ctx;
+  return { session, event, household };
 }
 
 async function requireHousehold(): Promise<GuestContext & { household: HouseholdRow }> {
-  const ctx = await requireInvited();
+  const ctx = await resolveGuest();
   if (!ctx.household) throw new Error("Household session required");
   return { ...ctx, household: ctx.household };
 }
@@ -153,8 +141,7 @@ async function toPublicEvent(event: EventRow): Promise<PublicEvent> {
 }
 
 export async function loadGuestState(): Promise<GuestState> {
-  const { event, invited, household } = await resolveGuest();
-  if (!invited) return { unlocked: false, logoUrl: await signedMediaUrl(event.logo_path) };
+  const { event, household } = await resolveGuest();
 
   const [householdsRes, dishesRes, songsRes, winnersRes, eventsRes, publicEvent] = await Promise.all([
     supabaseAdmin.from("households").select("id, household_name").eq("event_id", event.id),
@@ -219,18 +206,10 @@ export async function loadGuestState(): Promise<GuestState> {
       }
     : null;
 
-  return { unlocked: true, event: publicEvent, household: own, dishes, songs, champions };
+  return { event: publicEvent, household: own, dishes, songs, champions };
 }
 
-export async function enterInviteCode(code: string): Promise<{ ok: boolean }> {
-  const { session, event } = await resolveGuest();
-  const hash = await hashInviteCode(code);
-  if (!event.invite_code_hash || hash !== event.invite_code_hash) return { ok: false };
-  await session.update({ ...session.data, inviteHash: hash });
-  return { ok: true };
-}
-
-/** Opening a valid edit link starts that household's edit session (and counts as invited). */
+/** Opening a valid edit link starts that household's edit session. */
 export async function claimEditLink(token: string): Promise<{ ok: boolean }> {
   const session = await useSession<GuestSession>(sessionConfig());
   const event = await getActiveEvent();
@@ -240,17 +219,17 @@ export async function claimEditLink(token: string): Promise<{ ok: boolean }> {
     .select("id, event_id, token_revoked")
     .eq("edit_token_hash", tokenHash)
     .maybeSingle();
-  if (!data || data.token_revoked || data.event_id !== event.id || !event.invite_code_hash) {
+  if (!data || data.token_revoked || data.event_id !== event.id) {
     return { ok: false };
   }
-  await session.update({ inviteHash: event.invite_code_hash, householdId: data.id, tokenHash });
+  await session.update({ householdId: data.id, tokenHash });
   return { ok: true };
 }
 
 export async function saveRsvp(
   input: RsvpInput & { submissionKey: string; releaseDishes?: boolean | undefined },
 ): Promise<SaveRsvpResult> {
-  const { session, event, household } = await requireInvited();
+  const { session, event, household } = await resolveGuest();
   const declined = input.status === "declined";
   const values = {
     household_name: input.householdName,
@@ -336,10 +315,7 @@ export async function createEditLink(): Promise<{ token: string }> {
 
 export async function forgetHousehold(): Promise<{ ok: true }> {
   const session = await useSession<GuestSession>(sessionConfig());
-  const next: GuestSession = {};
-  if (session.data.inviteHash) next.inviteHash = session.data.inviteHash;
   await session.clear();
-  await session.update(next);
   return { ok: true };
 }
 

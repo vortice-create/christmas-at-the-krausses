@@ -31,9 +31,10 @@ use the editor.
 
 ## Project rules
 
-- Guests never query the database from the browser: every guest read/write goes through `src/lib/guest.functions.ts`, which checks the signed `krauss_guest` session cookie (invitation hash + household id + edit-token hash) in `guest.server.ts` and then uses the admin client. Why: tables have host-only RLS, so private notes, emails and tokens cannot leak.
+- Guests never query the database from the browser: every guest read/write goes through `src/lib/guest.functions.ts`, which runs in `guest.server.ts` with the admin client; the signed `krauss_guest` session cookie (household id + edit-token hash) decides which household a browser may edit. Why: tables have host-only RLS, so private notes, emails and tokens cannot leak.
 - Guest DTOs (`src/lib/guest-types.ts`) carry household display names only; never add contact details, private notes, ids of other households or token hashes to them. Why: other guests receive these payloads.
-- Invitation codes and edit tokens are stored only as SHA-256 hashes; a session is valid only while its hashes match the active event/household row. Why: changing the code or rotating/revoking a link signs old sessions out.
+- There is no invitation code: the guest page is open to anyone with the link (the host shares it by group text), so guest reads need no session and `events.invite_code_hash` is unused. Why: host decision; never put anything in guest payloads that a stranger with the link must not see.
+- Edit tokens are stored only as SHA-256 hashes; a household session is valid only while its hash matches the household row. Why: rotating/revoking a link signs old sessions out.
 - Dessert saves go through the `save_dish` database function (advisory lock on event + normalized name). Why: two simultaneous claims must not both succeed unwarned. Name normalization lives in `src/lib/dish-match.ts` and is shared by browser and server.
 - Every RSVP, dish, song request and winner row has an `event_id`; guests always see the single `is_active` event. Why: years are reused without losing earlier records.
 - Host pages live under `src/routes/_authenticated/`; hosts read/write tables directly with the browser client under host-only RLS (`has_role(uid, 'host')`), and privileged host actions in `src/lib/host.functions.ts` re-check the role. Host access is granted by adding an email to `host_emails`.

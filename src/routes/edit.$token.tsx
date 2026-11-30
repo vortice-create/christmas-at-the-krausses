@@ -54,7 +54,7 @@ function EditLink() {
           <h1 className="font-display text-3xl">This edit link doesn’t work anymore</h1>
           <p className="mt-3 max-w-md text-muted-foreground">
             It may have been replaced by a newer link. Ask the hosts for a fresh one, or open the
-            invitation with your code.
+            invitation.
           </p>
           <Button asChild className="mt-6">
             <Link to="/">Go to the invitation</Link>
