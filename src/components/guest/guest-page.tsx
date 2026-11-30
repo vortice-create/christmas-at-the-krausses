@@ -10,6 +10,7 @@ import { FoodSection, type FoodFilter } from "./food-section";
 import { GoldRule } from "./ornaments";
 import { PlaylistSection } from "./playlist-section";
 import { RsvpSection } from "./rsvp-section";
+import { Snowfall } from "./snowfall";
 import { TheDay } from "./the-day";
 import { TriviaSection } from "./trivia-section";
 
@@ -35,6 +36,7 @@ export function GuestPage({
 
   return (
     <div className="relative z-10 pb-20 md:pb-0">
+      <Snowfall />
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm">
         <nav
           aria-label="Sections"

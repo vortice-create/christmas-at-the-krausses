@@ -201,3 +201,33 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
+
+/* Light snowfall on the invitation: small soft flakes drifting down. */
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  filter: blur(0.5px);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 0px), 55vh, 0);
+  }
+  to {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
