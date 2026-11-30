@@ -241,7 +241,7 @@ export function FoodSection({
       <SectionHeading
         eyebrow="What to Bring"
         title="What’s coming to the table?"
-        lead="Bringing an appetizer or something sweet? Add it here so everyone can see what’s covered."
+        lead={"Bringing an appetizer or something sweet? \nAdd it here so everyone can see what’s covered."}
       />
 
       <div role="group" aria-label="Filter the food list" className="mb-6 flex justify-center gap-2">
